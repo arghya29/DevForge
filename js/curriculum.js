@@ -724,14 +724,63 @@ var CURRICULUM = [
             }
           }
         ],
+        
         hints: [
           "Inside the click handler: localStorage.setItem('name', nameInput.value);",
           "Outside the handler, run localStorage.getItem('name') once when the script loads.",
           'getItem returns null if nothing was stored, so check before writing it into output.textContent.'
         ]
+      },
+      {
+        id: 'js-array-methods',
+        title: 'Array Methods',
+        tag: 'JS',
+        xp: 35,
+        html: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <title>Array Methods</title>\n</head>\n<body>\n  <h1>Product Prices</h1>\n  <p id="output"></p>\n</body>\n</html>',
+        css: 'body { font-family: sans-serif; padding: 2rem; }\n#output { line-height: 1.8; }\n',
+        js: "const prices = [120, 250, 80, 400, 150];\n\n// 1. Use map() to create a new array with a 10% discount.\n// 2. Use filter() to keep prices greater than 100.\n// 3. Use reduce() to calculate the total of all prices.\n\nconst discountedPrices = [];\nconst expensivePrices = [];\nconst total = 0;\n\ndocument.getElementById('output').textContent =\n  'Discounted: ' + discountedPrices.join(', ') +\n  ' | Above 100: ' + expensivePrices.join(', ') +\n  ' | Total: ' + total;\n",
+        description:
+          '<h3>Transform, filter and aggregate</h3><p><code>map()</code> transforms every element and returns a new array. <code>filter()</code> returns a new array containing only elements that pass a condition. <code>reduce()</code> combines array elements into one accumulated value.</p><p>Use the three methods to process the product prices without changing the original array.</p>',
+        tip: '<code>map()</code> and <code>filter()</code> return arrays. <code>reduce()</code> can return a number, string, object or another accumulated value. Always provide an initial value to <code>reduce()</code> when appropriate.',
+        goals: [
+          {
+            text: 'Uses map() to apply a 10% discount',
+            check: f =>
+              /prices\s*\.\s*map\s*\(/.test(
+                f.js.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '')
+              )
+          },
+          {
+            text: 'Uses filter() to keep prices greater than 100',
+            check: f =>
+              /prices\s*\.\s*filter\s*\(/.test(
+                f.js.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '')
+              )
+          },
+          {
+            text: 'Uses reduce() to calculate a total',
+            check: f =>
+              /prices\s*\.\s*reduce\s*\(/.test(
+                f.js.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '')
+              )
+          },
+          {
+            text: 'Displays the results on the page',
+            check: f =>
+              /(?:textContent|innerText|innerHTML)\s*=/.test(
+                f.js.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '')
+              )
+          }
+        ],
+        hints: [
+          'Use prices.map(price => price * 0.9) to apply a 10% discount.',
+          'Use prices.filter(price => price > 100) to keep prices greater than 100.',
+          'Use prices.reduce((sum, price) => sum + price, 0) to calculate the total.'
+        ]
       }
     ]
   }
 ];
+
 
 var FLAT_LESSONS = CURRICULUM.flatMap(c => c.items);
